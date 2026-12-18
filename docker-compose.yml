@@ -1,4 +1,3 @@
-# Serveur MySQL du TP (mot de passe de développement, accessible uniquement depuis ce PC)
 services:
   mysql:
     image: mysql:8.4
@@ -8,8 +7,8 @@ services:
     ports:
       - "127.0.0.1:3306:3306"
     volumes:
-      - mysql-data:/var/lib/mysql   # les données survivent à l'arrêt du conteneur
-      - ./sql:/sql:ro               # les scripts SQL sont visibles dans /sql
+      - mysql-data:/var/lib/mysql
+      - ./sql:/sql:ro
 
 volumes:
   mysql-data:
