@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd"
+             version="3.2">
+
+    <persistence-unit name="TestJpaPU" transaction-type="RESOURCE_LOCAL">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <class>sn.ept.dic2.testjpa.entities.Actor</class>
+        <class>sn.ept.dic2.testjpa.entities.Address</class>
+        <class>sn.ept.dic2.testjpa.entities.Category</class>
+        <class>sn.ept.dic2.testjpa.entities.City</class>
+        <class>sn.ept.dic2.testjpa.entities.Country</class>
+        <class>sn.ept.dic2.testjpa.entities.Customer</class>
+        <class>sn.ept.dic2.testjpa.entities.Film</class>
+        <class>sn.ept.dic2.testjpa.entities.FilmActor</class>
+        <class>sn.ept.dic2.testjpa.entities.FilmCategory</class>
+        <class>sn.ept.dic2.testjpa.entities.FilmText</class>
+        <class>sn.ept.dic2.testjpa.entities.Inventory</class>
+        <class>sn.ept.dic2.testjpa.entities.Language</class>
+        <class>sn.ept.dic2.testjpa.entities.Payment</class>
+        <class>sn.ept.dic2.testjpa.entities.Rental</class>
+        <class>sn.ept.dic2.testjpa.entities.Staff</class>
+        <class>sn.ept.dic2.testjpa.entities.Store</class>
+
+        <properties>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/stock"/>
+            <property name="jakarta.persistence.jdbc.user" value="root"/>
+            <property name="jakarta.persistence.jdbc.password" value="root"/>
+
+            <!-- la base existe déjà, on ne touche pas aux tables -->
+            <property name="hibernate.hbm2ddl.auto" value="none"/>
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+        </properties>
+    </persistence-unit>
+</persistence>
